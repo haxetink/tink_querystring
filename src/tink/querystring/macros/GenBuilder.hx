@@ -142,7 +142,7 @@ class GenBuilder {
     
   public function rescue(t:Type, pos:Position, gen:GenType):Option<Expr> {
     var ct = t.toComplex();
-    return switch (macro (null:$buffer).add(null, (null:$ct))).typeof() {
+    return switch (macro (null:$buffer).add(null, (cast null:$ct))).typeof() {
       case Success(_): Some(prim);
       case Failure(_): None;
     }
@@ -158,7 +158,7 @@ class GenBuilder {
     return switch type.reduce() {
       case TAbstract(_.get() => { name: 'Map', pack: [] | ['haxe', 'ds']}, [k, v]):
         var kct = k.toComplex();
-        if (!(macro ((null:$kct):tink.Stringly)).typeof().isSuccess())
+        if (!(macro ((cast null:$kct):tink.Stringly)).typeof().isSuccess())
           pos.error('Map key type ${k.toString()} must be implicitly convertible to tink.Stringly');
         map(macro ($i{MAP_KEY_IDENT} : tink.Stringly), drive(v, pos, gen));
       default:

@@ -79,7 +79,7 @@ class GenParser {
 
     //Now comes the sad part - see tink.Stringly for further rants ...
     this._string =
-      if ((macro ((null:$value):String)).typeof().isSuccess())
+      if ((macro ((cast null:$value):String)).typeof().isSuccess())
         prim(macro : String);
       else
         pos.error('${value.toString()} should be compatible with String');
@@ -97,9 +97,9 @@ class GenParser {
 
     function parsePrimitive(expected:ComplexType)
       return
-        if ((macro ((null:$value):$expected)).typeof().isSuccess())
+        if ((macro ((cast null:$value):$expected)).typeof().isSuccess())
           prim(macro : Int);
-        else if ((macro ((null:$value):tink.Stringly)).typeof().isSuccess())
+        else if ((macro ((cast null:$value):tink.Stringly)).typeof().isSuccess())
           coerce(macro ${prim(macro : tink.Stringly)}, expected);
         else
           coerce(macro (${prim(macro : String)} : tink.Stringly), expected);
@@ -296,7 +296,7 @@ class GenParser {
     return switch type.reduce() {
       case TAbstract(_.get() => { name: 'Map', pack: [] | ['haxe', 'ds']}, [k, v]):
         var kct = k.toComplex();
-        if (!(macro ((null:$kct):tink.Stringly)).typeof().isSuccess())
+        if (!(macro ((cast null:$kct):tink.Stringly)).typeof().isSuccess())
           pos.error('Map key type ${k.toString()} must be implicitly convertible to tink.Stringly');
         map(gen(k, pos), drive(v, pos, gen));
       default:
